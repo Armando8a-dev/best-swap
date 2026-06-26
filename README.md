@@ -7,8 +7,8 @@
 ![Tests](https://img.shields.io/badge/tests-20%20passing-success)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
-🔗 **Live demo:** _coming soon_
-📜 **Contract (Sepolia):** _deploy pending_
+🔗 **Live demo:** https://best-swap-b10.netlify.app
+📜 **Contracts (Sepolia):** [BestSwap](https://sepolia.etherscan.io/address/0xfD372C5EbeCB55327955e7e72fab964DadC1d621) · [ALPHA](https://sepolia.etherscan.io/address/0xa1CFD0Acf5E12928CC82Af96aAC145A7e61beF33) · [BETA](https://sepolia.etherscan.io/address/0xa6b347ca0412b4632621E8943402F99f7f5C5328)
 
 ---
 
