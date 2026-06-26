@@ -1,5 +1,9 @@
 export const BEST_SWAP_ADDRESS = "0xfD372C5EbeCB55327955e7e72fab964DadC1d621" as const;
 
+// Test tokens with Uniswap V2 liquidity on Sepolia (1:1 ALPHA/BETA pair)
+export const ALPHA_TOKEN_ADDRESS = "0xa1CFD0Acf5E12928CC82Af96aAC145A7e61beF33" as const;
+export const BETA_TOKEN_ADDRESS  = "0xa6b347ca0412b4632621E8943402F99f7f5C5328" as const;
+
 export const BEST_SWAP_ABI = [
   {
     type: "function", name: "owner",

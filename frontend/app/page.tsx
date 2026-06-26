@@ -4,12 +4,16 @@ import { ConnectButton } from "@rainbow-me/rainbowkit";
 import { useAccount, useReadContract, useWriteContract, useWaitForTransactionReceipt } from "wagmi";
 import { parseUnits, formatUnits, isAddress } from "viem";
 import { useState, useEffect } from "react";
-import { BEST_SWAP_ADDRESS, BEST_SWAP_ABI, ERC20_ABI } from "./abi";
+import { BEST_SWAP_ADDRESS, BEST_SWAP_ABI, ERC20_ABI, ALPHA_TOKEN_ADDRESS, BETA_TOKEN_ADDRESS } from "./abi";
+
+const MINT_ABI = [
+  { type: "function", name: "mint", inputs: [{ type: "address" }, { type: "uint256" }], outputs: [], stateMutability: "nonpayable" },
+] as const;
 
 export default function Home() {
   const { address, isConnected } = useAccount();
-  const [tokenIn, setTokenIn] = useState("");
-  const [tokenOut, setTokenOut] = useState("");
+  const [tokenIn, setTokenIn] = useState<string>(ALPHA_TOKEN_ADDRESS);
+  const [tokenOut, setTokenOut] = useState<string>(BETA_TOKEN_ADDRESS);
   const [amountIn, setAmountIn] = useState("");
   const [slippageBps, setSlippageBps] = useState("50");
   const [newFeeBps, setNewFeeBps] = useState("");
@@ -138,6 +142,30 @@ export default function Home() {
             </div>
           </div>
         </div>
+
+        {/* Test token faucet */}
+        {isConnected && (
+          <div className="rounded-2xl border border-white/10 bg-white/5 p-6">
+            <h2 className="font-semibold mb-2 text-sky-400">🪙 Get Test Tokens (faucet)</h2>
+            <p className="text-xs text-white/50 mb-4">
+              Mint <span className="text-white">ALPHA</span> or <span className="text-white">BETA</span> to your wallet to try the swap. They have a 1:1 Uniswap V2 pair with liquidity.
+            </p>
+            <div className="flex gap-2">
+              <button
+                onClick={() => writeContract({ address: ALPHA_TOKEN_ADDRESS, abi: MINT_ABI, functionName: "mint", args: [address!, 100n * 10n ** 18n] })}
+                disabled={isPending}
+                className="flex-1 bg-white/10 hover:bg-white/20 disabled:opacity-40 text-white font-semibold py-2 rounded-xl transition-colors text-sm">
+                {isPending ? "..." : "Mint 100 ALPHA"}
+              </button>
+              <button
+                onClick={() => writeContract({ address: BETA_TOKEN_ADDRESS, abi: MINT_ABI, functionName: "mint", args: [address!, 100n * 10n ** 18n] })}
+                disabled={isPending}
+                className="flex-1 bg-white/10 hover:bg-white/20 disabled:opacity-40 text-white font-semibold py-2 rounded-xl transition-colors text-sm">
+                {isPending ? "..." : "Mint 100 BETA"}
+              </button>
+            </div>
+          </div>
+        )}
 
         {/* Swap */}
         {!isConnected ? (
